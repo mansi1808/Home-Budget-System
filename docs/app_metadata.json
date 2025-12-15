@@ -1,0 +1,69 @@
+{
+  "app": {
+    "name": "HomeBudget+",
+    "domain": "Personal Finance Management",
+    "stack": {
+      "frontend": ["React 18", "TypeScript", "Vite"],
+      "styling": ["Tailwind CSS"],
+      "charts": ["Recharts"],
+      "animation": ["Framer Motion"],
+      "icons": ["lucide-react"]
+    },
+    "design_language": {
+      "theme": "Glassmorphism with mesh gradient background",
+      "tokens": {
+        "font": "Plus Jakarta Sans",
+        "primary_palette": "brand 50–900 (blue/cyan)"
+      },
+      "components": ["glass", "glass-muted", "btn-primary", "nav-link", "nav-link-active"]
+    }
+  },
+  "navigation": {
+    "header": ["title", "notifications"],
+    "sidebar": ["Dashboard", "Budget", "Expenses", "Income", "Reports", "Investments", "Settings", "Users (admin)"]
+  },
+  "pages": {
+    "Dashboard": {
+      "charts": [
+        "MonthlyIncomeExpensesChart (line)",
+        "BudgetVsActualBarChart (bar)",
+        "CategoryDonutChart (donut)"
+      ],
+      "tables": ["TransactionsTable with search, filter, pagination"],
+      "cards": ["BudgetOverview", "QuickActions"]
+    },
+    "Budget": { "features": ["CRUD budgets", "progress bars", "status"] },
+    "Expenses": { "features": ["CRUD expenses", "category/month filters", "summary"] },
+    "Income": { "features": ["CRUD income", "source/month filters", "summary"] },
+    "Reports": { "features": ["export JSON report", "metrics cards", "trends and breakdown charts"] },
+    "Investments": { "features": ["placeholder metrics", "future brokerage integration"] },
+    "Settings": { "features": ["appearance", "notifications"] }
+  },
+  "state_management": {
+    "contexts": ["AuthContext", "BudgetContext", "NotificationContext"],
+    "types": "src/types/index.ts"
+  },
+  "key_components": [
+    "src/components/Layout.tsx",
+    "src/components/MonthlyIncomeExpensesChart.tsx",
+    "src/components/BudgetVsActualBarChart.tsx",
+    "src/components/CategoryDonutChart.tsx",
+    "src/components/TransactionsTable.tsx",
+    "src/components/BudgetOverview.tsx",
+    "src/components/QuickActions.tsx"
+  ],
+  "styling": {
+    "tailwind_extend": "fontFamily.jakarta, colors.brand, shadows, mesh background",
+    "global_css": "root height, mesh background, glass utilities"
+  },
+  "security_auth": {
+    "auth": "Protected routes via ProtectedRoute and AuthContext",
+    "roles": ["admin", "member"]
+  },
+  "build_run": {
+    "dev": "npm run dev",
+    "build": "npm run build"
+  }
+}
+
+

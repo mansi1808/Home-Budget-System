@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply font-jakarta text-slate-800 bg-slate-950;
+    background-color: #020617;
+    background-image: radial-gradient(1200px 600px at 0% 0%, rgba(51, 173, 255, 0.20) 0%, rgba(51, 173, 255, 0) 60%),
+      radial-gradient(800px 400px at 100% 0%, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0) 60%),
+      radial-gradient(1000px 500px at 50% 100%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 60%);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/10 border border-white/20 backdrop-blur-xl shadow-glass;
+  }
+  .glass-muted {
+    @apply bg-white/5 border border-white/10 backdrop-blur-md;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 transition-colors;
+  }
+  .nav-link {
+    @apply flex items-center px-4 py-3 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors;
+  }
+  .nav-link-active {
+    @apply text-white bg-white/15 border border-white/20;
+  }
+}
+
+/* Light theme overrides applied when SettingsContext sets data-theme="light" on <html> */
+@layer base {
+  [data-theme='light'] body {
+    @apply text-slate-900 bg-slate-50;
+    background-color: #f8fafc;
+    background-image: none;
+  }
+}
+
+@layer components {
+  [data-theme='light'] .glass {
+    @apply bg-white border border-slate-200 backdrop-blur-lg shadow;
+  }
+  [data-theme='light'] .glass-muted {
+    @apply bg-white/70 border border-slate-200 backdrop-blur;
+  }
+  [data-theme='light'] .nav-link {
+    @apply text-slate-700 hover:text-slate-900 hover:bg-slate-100;
+  }
+  [data-theme='light'] .nav-link-active {
+    @apply text-slate-900 bg-slate-200 border border-slate-300;
+  }
+}
+
+/* Light theme text color mapping for common utility classes used in components */
+@layer base {
+  [data-theme='light'] .text-white { @apply text-slate-900 !important; }
+  [data-theme='light'] .text-slate-100 { @apply text-slate-800 !important; }
+  [data-theme='light'] .text-slate-200 { @apply text-slate-700 !important; }
+  [data-theme='light'] .text-slate-300 { @apply text-slate-600 !important; }
+}
+
